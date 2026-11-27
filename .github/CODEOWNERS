@@ -1,0 +1,18 @@
+# Code Owners pour lightway-mobile
+# Lignes TODO à compléter par l'équipe avec les identifiants GitHub des responsables
+
+# Global
+* @TODO_TEAM_LEAD
+
+# Infrastructure & Core transverse
+/src/core/ @TODO_TECH_LEAD
+
+# Règles d'architecture et CI
+/.dependency-cruiser.cjs @TODO_TECH_LEAD
+/.github/ @TODO_TECH_LEAD
+
+# Modules métier
+/src/modules/auth/ @TODO_AUTH_OWNER
+/src/modules/navigation/ @TODO_NAVIGATION_OWNER
+/src/modules/reports/ @TODO_REPORTS_OWNER
+/src/modules/alerts/ @TODO_ALERTS_OWNER

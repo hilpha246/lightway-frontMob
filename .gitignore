@@ -1,0 +1,9 @@
+node_modules/
+.expo/
+dist/
+ios/
+android/
+.env*
+!.env.example
+src/core/graphql/generated/*
+!src/core/graphql/generated/.gitkeep

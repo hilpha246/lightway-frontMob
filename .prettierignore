@@ -1,0 +1,7 @@
+node_modules
+.expo
+dist
+pnpm-lock.yaml
+src/core/graphql/generated
+assets/expo.icon
+*.md

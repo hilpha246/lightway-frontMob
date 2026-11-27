@@ -1,0 +1,55 @@
+{
+  "common": {
+    "appName": "LightWay",
+    "ok": "OK",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "retry": "Retry",
+    "save": "Save",
+    "loading": "Loading...",
+    "back": "Back",
+    "close": "Close"
+  },
+  "errors": {
+    "network": "Network error. Please check your connection.",
+    "unauthorized": "Your session has expired. Please sign in again.",
+    "forbidden": "You do not have permission to access this resource.",
+    "notFound": "The requested resource could not be found.",
+    "validation": "Some fields contain errors.",
+    "conflict": "A conflict occurred while saving.",
+    "server": "An internal server error occurred.",
+    "unknown": "An unexpected error occurred.",
+    "boundaryTitle": "Oops, an error occurred",
+    "boundarySubtitle": "The app encountered an unexpected problem."
+  },
+  "auth": {
+    "title": "Driver Login",
+    "subtitle": "Sign in to your LightWay route space",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "driver@lightway.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "••••••••",
+    "submit": "Sign In",
+    "loggingIn": "Signing in...",
+    "logout": "Sign Out",
+    "logoutConfirmTitle": "Sign Out",
+    "logoutConfirmMessage": "Are you sure you want to sign out? Pending actions will be synced upon next login.",
+    "offlineNotice": "You can continue offline if you have already signed in on this device."
+  },
+  "connectivity": {
+    "offline": "Offline mode active. Your actions are saved locally.",
+    "degraded": "Slow or unstable connection.",
+    "online": "Connection restored."
+  },
+  "sync": {
+    "pending": "actions pending synchronization",
+    "synced": "All data is up to date.",
+    "syncing": "Syncing in progress..."
+  },
+  "layout": {
+    "navigationTab": "Navigation",
+    "reportsTab": "Reports",
+    "profileTab": "Profile",
+    "comingSoon": "Feature coming soon in an upcoming update."
+  }
+}

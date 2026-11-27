@@ -1,10 +1,12 @@
 import { useColorScheme } from 'react-native';
-import { lightColors, darkColors, ThemeColors } from './colors';
+import { palette, lightColors, darkColors, ThemeColors } from './colors';
 import { spacing } from './spacing';
 import { typography } from './typography';
 
-export { lightColors, darkColors, spacing, typography };
+export { palette, lightColors, darkColors, spacing, typography };
 export type { ThemeColors };
+
+export const colors = lightColors;
 
 export interface Theme {
   colors: ThemeColors;

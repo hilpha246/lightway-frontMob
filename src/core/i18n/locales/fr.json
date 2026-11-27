@@ -1,0 +1,55 @@
+{
+  "common": {
+    "appName": "LightWay",
+    "ok": "OK",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "retry": "Réessayer",
+    "save": "Enregistrer",
+    "loading": "Chargement en cours...",
+    "back": "Retour",
+    "close": "Fermer"
+  },
+  "errors": {
+    "network": "Problème de réseau. Veuillez vérifier votre connexion.",
+    "unauthorized": "Votre session a expiré. Veuillez vous reconnecter.",
+    "forbidden": "Vous n'avez pas l'autorisation d'accéder à cette ressource.",
+    "notFound": "La ressource demandée est introuvable.",
+    "validation": "Certains champs contiennent des erreurs.",
+    "conflict": "Un conflit est survenu lors de l'enregistrement.",
+    "server": "Une erreur interne du serveur est survenue.",
+    "unknown": "Une erreur inattendue est survenue.",
+    "boundaryTitle": "Oups, une erreur est survenue",
+    "boundarySubtitle": "L'application a rencontré un problème inattendu."
+  },
+  "auth": {
+    "title": "Connexion Chauffeur",
+    "subtitle": "Accédez à votre espace de tournée LightWay",
+    "emailLabel": "Adresse email",
+    "emailPlaceholder": "chauffeur@lightway.fr",
+    "passwordLabel": "Mot de passe",
+    "passwordPlaceholder": "••••••••",
+    "submit": "Se connecter",
+    "loggingIn": "Connexion en cours...",
+    "logout": "Se déconnecter",
+    "logoutConfirmTitle": "Déconnexion",
+    "logoutConfirmMessage": "Êtes-vous sûr de vouloir vous déconnecter ? Les opérations en attente seront synchronisées dès la reconnexion.",
+    "offlineNotice": "Vous pouvez continuer en mode hors-ligne si vous vous êtes déjà connecté sur cet appareil."
+  },
+  "connectivity": {
+    "offline": "Mode hors-ligne actif. Vos actions sont enregistrées localement.",
+    "degraded": "Connexion lente ou instable.",
+    "online": "Connexion rétablie."
+  },
+  "sync": {
+    "pending": "actions en attente de synchronisation",
+    "synced": "Toutes les données sont synchronisées.",
+    "syncing": "Synchronisation en cours..."
+  },
+  "layout": {
+    "navigationTab": "Navigation",
+    "reportsTab": "Signalements",
+    "profileTab": "Profil",
+    "comingSoon": "Fonctionnalité disponible prochainement dans une mise à jour."
+  }
+}

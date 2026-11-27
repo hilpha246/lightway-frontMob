@@ -1,0 +1,14 @@
+export type ErrorCode =
+  | 'NETWORK_OFFLINE'
+  | 'NETWORK'
+  | 'TIMEOUT'
+  | 'UNAUTHENTICATED'
+  | 'FORBIDDEN'
+  | 'VALIDATION_FAILED'
+  | 'NOT_FOUND'
+  | 'CONFLICT'
+  | 'RATE_LIMITED'
+  | 'INTERNAL'
+  | 'PERMISSION_DENIED'
+  | 'STORAGE'
+  | 'UNKNOWN';

@@ -1,0 +1,92 @@
+{
+  "common": {
+    "back": "Retour",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "loading": "Chargement…",
+    "logout": "Se déconnecter"
+  },
+  "errors": {
+    "NETWORK": "Connexion impossible. Vérifiez votre réseau.",
+    "UNAUTHORIZED": "Votre session a expiré. Reconnectez-vous.",
+    "INVALID_CREDENTIALS": "Adresse email ou mot de passe incorrect.",
+    "INVALID_TOKEN": "Ce lien de réinitialisation est invalide ou expiré.",
+    "EMAIL_TAKEN": "Un compte existe déjà avec cette adresse email.",
+    "INVALID_EMAIL": "Adresse email invalide.",
+    "WEAK_PASSWORD": "Le mot de passe doit contenir au moins 8 caractères.",
+    "INVALID_NAME": "Indiquez un nom entre 1 et 80 caractères.",
+    "PASSWORDS_MISMATCH": "Les mots de passe ne correspondent pas.",
+    "NOT_FOUND": "Ressource introuvable.",
+    "UNKNOWN": "Une erreur inattendue est survenue."
+  },
+  "auth": {
+    "login": {
+      "title": "Connexion",
+      "submit": "Se connecter",
+      "register": "Créer un compte",
+      "forgot": "Mot de passe oublié ?",
+      "tagline": "Explorez • Naviguez • Arrivez",
+      "or": "Ou"
+    },
+    "register": {
+      "title": "Créer un compte",
+      "name": "Nom",
+      "submit": "Confirmer",
+      "subtitle": "Rejoignez DangwaExpress dès maintenant !"
+    },
+    "forgot": {
+      "title": "Mot de passe oublié ?",
+      "hint": "Saisissez votre email. Si un compte existe, un lien de réinitialisation vous sera envoyé.",
+      "submit": "Envoyer le lien",
+      "sent": "Si un compte existe pour cette adresse, un email vient d'être envoyé.",
+      "subtitle": "Entrez votre adresse email et nous vous enverrons un lien pour réinitialiser votre mot de passe.",
+      "enterCode": "Saisir un code"
+    },
+    "reset": {
+      "title": "Nouveau mot de passe",
+      "token": "Code de réinitialisation",
+      "confirm": "Confirmer le mot de passe",
+      "submit": "Réinitialiser le mot de passe",
+      "done": "Mot de passe mis à jour. Vous pouvez vous connecter.",
+      "subtitle": "Entrez le code reçu et choisissez un nouveau mot de passe."
+    }
+  },
+  "fields": {
+    "email": "Email",
+    "password": "Mot de passe",
+    "newPassword": "Nouveau mot de passe",
+    "name": "Nom"
+  },
+  "home": {
+    "title": "DangwaExpress",
+    "map": "Carte : bientôt disponible",
+    "settings": "Paramètres"
+  },
+  "settings": {
+    "title": "Paramètres",
+    "profile": "Profil",
+    "consents": "Consentements"
+  },
+  "profile": {
+    "title": "Profil",
+    "name": "Nom",
+    "alertVolume": "Volume des alertes vocales",
+    "saved": "Profil enregistré."
+  },
+  "consents": {
+    "title": "Consentements",
+    "intro": "Vous décidez librement de ce que l'application peut utiliser. Vous pouvez changer d'avis à tout moment.",
+    "LOCALISATION_ARRIERE_PLAN": {
+      "label": "Localisation en arrière-plan",
+      "description": "Continuer la navigation et les alertes écran éteint."
+    },
+    "STATISTIQUES_ANONYMES": {
+      "label": "Statistiques anonymes",
+      "description": "Contribuer aux statistiques de sécurité routière, sans identification."
+    },
+    "PARTAGE_SCORE_ENTREPRISE": {
+      "label": "Partage du score avec une entreprise",
+      "description": "Autoriser votre employeur à consulter votre score de conduite."
+    }
+  }
+}

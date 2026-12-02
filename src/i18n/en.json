@@ -1,0 +1,92 @@
+{
+  "common": {
+    "back": "Back",
+    "save": "Save",
+    "cancel": "Cancel",
+    "loading": "Loading…",
+    "logout": "Sign out"
+  },
+  "errors": {
+    "NETWORK": "Unable to connect. Check your network.",
+    "UNAUTHORIZED": "Your session has expired. Please sign in again.",
+    "INVALID_CREDENTIALS": "Incorrect email or password.",
+    "INVALID_TOKEN": "This reset code is invalid or has expired.",
+    "EMAIL_TAKEN": "An account already exists with this email.",
+    "INVALID_EMAIL": "Invalid email address.",
+    "WEAK_PASSWORD": "Password must be at least 8 characters.",
+    "INVALID_NAME": "Enter a name between 1 and 80 characters.",
+    "PASSWORDS_MISMATCH": "Passwords do not match.",
+    "NOT_FOUND": "Resource not found.",
+    "UNKNOWN": "An unexpected error occurred."
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in",
+      "submit": "Sign in",
+      "register": "Create an account",
+      "forgot": "Forgot password?",
+      "tagline": "Explore • Navigate • Arrive",
+      "or": "Or"
+    },
+    "register": {
+      "title": "Create an account",
+      "name": "Name",
+      "submit": "Confirm",
+      "subtitle": "Join DangwaExpress today!"
+    },
+    "forgot": {
+      "title": "Forgot password?",
+      "hint": "Enter your email. If an account exists, a reset link will be sent to you.",
+      "submit": "Send link",
+      "sent": "If an account exists for this address, an email has just been sent.",
+      "subtitle": "Enter your email address and we will send you a link to reset your password.",
+      "enterCode": "Enter a code"
+    },
+    "reset": {
+      "title": "New password",
+      "token": "Reset code",
+      "confirm": "Confirm password",
+      "submit": "Reset password",
+      "done": "Password updated. You can now sign in.",
+      "subtitle": "Enter the code you received and choose a new password."
+    }
+  },
+  "fields": {
+    "email": "Email",
+    "password": "Password",
+    "newPassword": "New password",
+    "name": "Name"
+  },
+  "home": {
+    "title": "DangwaExpress",
+    "map": "Map: coming soon",
+    "settings": "Settings"
+  },
+  "settings": {
+    "title": "Settings",
+    "profile": "Profile",
+    "consents": "Consents"
+  },
+  "profile": {
+    "title": "Profile",
+    "name": "Name",
+    "alertVolume": "Voice alert volume",
+    "saved": "Profile saved."
+  },
+  "consents": {
+    "title": "Consents",
+    "intro": "You freely decide what the app may use. You can change your mind at any time.",
+    "LOCALISATION_ARRIERE_PLAN": {
+      "label": "Background location",
+      "description": "Keep navigation and alerts running with the screen off."
+    },
+    "STATISTIQUES_ANONYMES": {
+      "label": "Anonymous statistics",
+      "description": "Contribute to road safety statistics, without identification."
+    },
+    "PARTAGE_SCORE_ENTREPRISE": {
+      "label": "Share score with a company",
+      "description": "Allow your employer to see your driving score."
+    }
+  }
+}

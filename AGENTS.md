@@ -1,73 +1,41 @@
-# Consignes pour les agents de développement — `lightway-mobile`
+This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
 
-Ce document définit les règles d'architecture, de conception et de travail sur le dépôt mobile `lightway-mobile` (application React Native / Expo pour le conducteur).
+## Expo has changed — do not trust your training data
 
----
+Expo ships breaking changes every SDK release. APIs you remember are likely renamed, moved, or removed. Before writing any code that touches an Expo, EAS, or React Native API:
 
-## 1. Principes d'architecture (Clean Architecture & SOLID)
+1. Read the major version of the `expo` package in `package.json`.
+2. Fetch the matching versioned docs: `https://docs.expo.dev/versions/v<major>.0.0/`
+3. For anything else, fetch https://docs.expo.dev/llms.txt — an index of all Expo docs with corrections to common LLM misconceptions. Follow its links to the specific page you need; never answer from memory.
 
-Chaque module métier (`src/modules/<nom>`) est découpé en 4 couches strictes :
+## Commands
 
-| Couche | Dossier | Règle d'or |
-|---|---|---|
-| **Domaine** | `domain/` | TypeScript pur. **Aucun import** de `react`, `react-native`, `expo-*`, Apollo, Drizzle, ou d'autres modules. |
-| **Application** | `application/` | Cas d'utilisation (une classe ou fonction par use-case), TypeScript pur, dépend uniquement de **ports** (interfaces). |
-| **Infrastructure** | `infrastructure/` | Adaptateurs concrets : base locale (`local/`), API GraphQL (`remote/`), capteurs et audio natifs (`device/`). |
-| **Présentation** | `presentation/` | Écrans (`screens/`), composants (`components/`), hooks (`hooks/`). N'appelle que les cas d'utilisation de la couche application. |
-| **Façade publique** | `index.ts` | **Seul point d'entrée** d'un module accessible par les autres modules. |
+Use `bunx` instead of `npx` if the project uses bun (`bun.lock` present).
 
-### Règle d'or de la composition
-- **`src/core/di/container.ts`** est le **seul endroit** qui instancie et assemble les adaptateurs d'infrastructure avec les use-cases.
-- Aucun singleton global n'est importé directement par les composants ou use-cases.
+```bash
+npx expo install <package>  # ALWAYS use instead of npm/yarn/pnpm/bun add — resolves SDK-compatible versions
+npx expo start              # start the dev server
+npx expo lint               # lint
+npx tsc --noEmit            # typecheck
+npx expo-doctor             # diagnose dependency and config issues
+npx expo install --fix      # fix incompatible package versions
+```
 
----
+Run lint and typecheck before declaring any task done.
 
-## 2. Règles strictes de dépendances (vérifiées par `dependency-cruiser`)
+## Navigation & Routing
 
-L'outil `dependency-cruiser` (`pnpm lint:arch`) interdit formellement :
-1. `modules/*/domain` et `modules/*/application` : tout import de React, React Native, Expo, Apollo, Drizzle, `src/ui`, `src/core/graphql`, `src/core/database`, ou `app/`.
-2. `modules/*/presentation` : import direct de `infrastructure/`.
-3. Un module qui importe les dossiers internes d'un autre module (seul `src/modules/<autre>/index.ts` est autorisé).
-4. `src/core/**` : tout import de `src/modules/**` ou de `app/`.
-5. `src/ui/**` : tout import de `src/modules/**`.
-6. Les dépendances cycliques.
+- Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
+- Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
+- Docs: https://docs.expo.dev/router/introduction.md
 
----
+## Building with EAS
 
-## 3. Ajout d'un nouveau module métier
+Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
+Docs: https://docs.expo.dev/eas/index.md
 
-Pour ajouter un nouveau module métier :
-1. Créer le dossier `src/modules/<nom>/` avec ses quatre couches (`domain`, `application`, `infrastructure`, `presentation`).
-2. Créer une façade publique `src/modules/<nom>/index.ts` n'exportant que les types et composants autorisés pour l'extérieur.
-3. Ajouter les fabriques d'adaptateurs et de cas d'utilisation dans `src/core/di/container.ts`.
-4. Si le module effectue des mutations hors ligne : enregistrer ses `MutationHandler` auprès du `SyncEngine`.
+## Rules
 
----
-
-## 4. Les ports transverses (`src/core/`)
-
-Les services transverses sont exposés sous forme d'interfaces (ports) dans `src/core/` :
-- **Configuration** : `AppConfig` (`core/config/app-config.ts`)
-- **Temps & Aléatoire** : `Clock`, `IdGenerator`, `RetryPolicy` (`core/time/`)
-- **Journalisation** : `Logger` (`core/logging/`)
-- **Stockage non-secret** : `KeyValueStore` (`core/storage/`)
-- **Stockage sécurisé** : `TokenStore` (`core/auth/token-store.ts`)
-- **Erreurs & Reporting** : `AppError`, `ErrorMapper`, `ErrorReporter` (`core/errors/`)
-- **Notifications & Conduite** : `Notifier`, `DrivingAwareNotifier` (`core/notifications/`)
-- **Connectivité** : `ConnectivityMonitor`, `ConnectivityStateMachine` (`core/connectivity/`)
-- **Session & Auth** : `AuthGateway`, `SessionManager` (`core/auth/`)
-- **GraphQL** : `GraphqlExecutor`, `CacheResetter` (`core/graphql/`)
-- **Synchronisation & Outbox** : `OutboxRepository`, `SyncEngine`, `MutationHandler` (`core/sync/`)
-- **Permissions** : `PermissionPolicy` (`core/permissions/`)
-- **Traduction** : `i18n` (`core/i18n/`)
-
----
-
-## 5. Règles Git et conventions
-
-- **Branches protégées** : `dev`, `preprod`, `main`. On ne pousse jamais directement dessus.
-- **Branches de travail** : créées depuis `dev` (`feature/*`, `fix/*`, `chore/*`, `docs/*`, `test/*`).
-- **Conventional Commits** : `type(portée): description à l'impératif` en **72 caractères maximum**.
-  - Types : `feat`, `fix`, `refactor`, `test`, `docs`, `chore`, `ci`, `perf`.
-  - Scopes : `auth`, `utilisateurs`, `referentiel`, `signalements`, `alertes`, `navigation`, `contracts`, `docs`, `core`, `ui`, `i18n`, `config`, `sync`.
-- **Langue** : Code et identifiants en **anglais** ; documentation et messages de commit en **français**.
+- If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
+- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
+- Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
